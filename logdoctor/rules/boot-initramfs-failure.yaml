@@ -1,0 +1,11 @@
+id: boot-initramfs-failure
+symptom: boot
+check: journalctl -b --no-pager -n 100
+match: "initramfs|initramfs.*failed|unable to mount root|VFS.*root"
+cause: Initramfs failed to load root filesystem during boot.
+confidence: high
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: journalctl -b --no-pager -n 50

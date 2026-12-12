@@ -1,0 +1,11 @@
+id: boot-fsck-failed
+symptom: boot
+check: journalctl -b --no-pager -n 100
+match: "fsck|file system check|fsck.*failed|FSCK"
+cause: Filesystem check failed during boot — disk may need manual repair.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: journalctl -b --no-pager -n 50

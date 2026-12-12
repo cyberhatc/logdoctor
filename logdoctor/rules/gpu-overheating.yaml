@@ -1,0 +1,11 @@
+id: gpu-overheating
+symptom: gpu
+check: dmesg
+match: "GPU.*overheat|thermal.*trip|NVRM.*Xid.*[0-9]+.*gpu.*lost|GPU has fallen off"
+cause: GPU may be overheating — check cooling and fan operation.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

@@ -1,0 +1,11 @@
+id: disk-inodes-exhausted
+symptom: disk
+check: df -i
+match: "IUse.*100%|100%.*IUse|IUse%.*Use"
+cause: Inode exhaustion — too many small files, cannot create new files even with free space.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: df -i

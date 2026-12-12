@@ -1,0 +1,11 @@
+id: wifi-wpa-supplicant-failed
+symptom: wifi
+check: systemctl is-active wpa_supplicant
+match: "inactive|failed"
+cause: wpa_supplicant is not running, so Wi-Fi authentication cannot complete.
+confidence: high
+fix:
+  command: systemctl start wpa_supplicant
+  risk: low
+  undo: systemctl stop wpa_supplicant
+  verify: systemctl is-active wpa_supplicant

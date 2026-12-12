@@ -1,0 +1,11 @@
+id: boot-network-timeout
+symptom: boot
+check: journalctl -b --no-pager -n 100
+match: "A start job is running for.*network|network.*timeout|NetworkManager.*wait.*online"
+cause: Network wait-online service delayed boot — check network configuration.
+confidence: medium
+fix:
+  command: systemctl disable NetworkManager-wait-online
+  risk: low
+  undo: systemctl enable NetworkManager-wait-online
+  verify: systemctl is-enabled NetworkManager-wait-online

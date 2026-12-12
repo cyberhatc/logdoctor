@@ -1,0 +1,11 @@
+id: sound-jack-not-detected
+symptom: sound
+check: dmesg
+match: "snd_hda_intel.*jack|audio jack.*not found|headphone.*unplugged"
+cause: Headphone/speaker jack not detected — may be a driver or hardware issue.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

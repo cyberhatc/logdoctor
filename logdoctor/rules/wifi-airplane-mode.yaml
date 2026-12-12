@@ -1,0 +1,11 @@
+id: wifi-airplane-mode
+symptom: wifi
+check: rfkill list
+match: "wireless.*Soft blocked: yes"
+cause: All wireless devices are soft-blocked (airplane mode active).
+confidence: high
+fix:
+  command: rfkill unblock wifi
+  risk: low
+  undo: rfkill block wifi
+  verify: rfkill list wifi

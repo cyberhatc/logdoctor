@@ -1,0 +1,11 @@
+id: wifi-weak-signal
+symptom: wifi
+check: nmcli device wifi
+match: "signal.*[1-5]%"
+cause: Wi-Fi signal strength is very low — move closer to the access point.
+confidence: low
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: nmcli device wifi

@@ -1,0 +1,11 @@
+id: gpu-vulkan-failed
+symptom: gpu
+check: journalctl --no-pager -n 50
+match: "vulkan.*failed|VK_ERROR|vulkan.*not found|no vulkan"
+cause: Vulkan support is not available — GPU driver or library issue.
+confidence: low
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: lspci -k

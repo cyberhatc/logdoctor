@@ -1,0 +1,11 @@
+id: sound-sample-rate-mismatch
+symptom: sound
+check: journalctl -u pulseaudio --no-pager -n 50
+match: "sample rate|unsupported|format.*not supported|hw:.*failed"
+cause: Audio sample rate mismatch between application and sound server.
+confidence: low
+fix:
+  command: systemctl --user restart pulseaudio
+  risk: low
+  undo: systemctl --user stop pulseaudio
+  verify: amixer -D pulse sget Master

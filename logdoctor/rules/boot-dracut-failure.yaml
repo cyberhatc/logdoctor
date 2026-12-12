@@ -1,0 +1,11 @@
+id: boot-dracut-failure
+symptom: boot
+check: journalctl -b --no-pager -n 100
+match: "dracut|dracut-initqueue|initqueue.*failed|Warning.*dracut"
+cause: Dracut initramfs generator failed — boot may drop to emergency shell.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: journalctl -b --no-pager -n 50

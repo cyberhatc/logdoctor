@@ -1,0 +1,11 @@
+id: disk-read-only-filesystem
+symptom: disk
+check: dmesg
+match: "Remounting filesystem read-only|Filesystem.*read-only|Read-only file system"
+cause: Filesystem was remounted read-only, likely due to disk errors.
+confidence: high
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

@@ -1,0 +1,11 @@
+id: disk-slow-write
+symptom: disk
+check: dmesg
+match: "slow.*write|write.*slow|timeout.*write|write.*timeout|I/O.*slow"
+cause: Disk write operations are timing out — possible failing drive or controller.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

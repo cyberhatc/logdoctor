@@ -1,0 +1,11 @@
+id: disk-smart-failing
+symptom: disk
+check: dmesg
+match: "SMART|failing|failing.*drive|drive.*failing|reallocated.*sector|read error|I/O error"
+cause: Disk SMART reports impending hardware failure — back up data immediately.
+confidence: high
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

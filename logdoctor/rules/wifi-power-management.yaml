@@ -1,0 +1,11 @@
+id: wifi-power-management
+symptom: wifi
+check: iwconfig
+match: "Power Management:on"
+cause: Wi-Fi power management is enabled, causing frequent disconnects.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: iwconfig

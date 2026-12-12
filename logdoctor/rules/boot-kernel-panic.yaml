@@ -1,0 +1,11 @@
+id: boot-kernel-panic
+symptom: boot
+check: journalctl -b -1 --no-pager -n 100
+match: "Kernel panic|kernel panic|fatal exception|AIE|machine check"
+cause: Kernel panic on last boot — review crash details and recent changes.
+confidence: high
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: journalctl -b -1 --no-pager -n 50

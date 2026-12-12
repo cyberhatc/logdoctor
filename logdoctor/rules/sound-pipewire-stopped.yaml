@@ -1,0 +1,11 @@
+id: sound-pipewire-stopped
+symptom: sound
+check: systemctl --user is-active pipewire
+match: "inactive|failed"
+cause: PipeWire sound server is not running.
+confidence: high
+fix:
+  command: systemctl --user start pipewire
+  risk: low
+  undo: systemctl --user stop pipewire
+  verify: systemctl --user is-active pipewire

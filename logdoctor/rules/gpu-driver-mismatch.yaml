@@ -1,0 +1,11 @@
+id: gpu-driver-mismatch
+symptom: gpu
+check: lspci -k
+match: "Kernel driver in use:.*nvidia|Kernel driver in use:.*amdgpu|Kernel driver in use:.*intel"
+cause: GPU driver loaded but may not match the installed hardware or kernel version.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: lspci -k

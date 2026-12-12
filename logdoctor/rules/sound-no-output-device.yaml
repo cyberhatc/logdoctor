@@ -1,0 +1,11 @@
+id: sound-no-output-device
+symptom: sound
+check: amixer -D pulse sget Master
+match: "no such device|control.*not found|File not found"
+cause: No sound output device is available — check ALSA/PulseAudio configuration.
+confidence: medium
+fix:
+  command: systemctl --user restart pulseaudio
+  risk: low
+  undo: systemctl --user stop pulseaudio
+  verify: amixer -D pulse sget Master

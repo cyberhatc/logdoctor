@@ -1,0 +1,11 @@
+id: wifi-dhcp-failure
+symptom: wifi
+check: journalctl -u NetworkManager --no-pager -n 50
+match: "DHCPv4|DHCPv6|timeout|lease.*fail|could not get.*address"
+cause: Wi-Fi connected but DHCP failed to assign an IP address.
+confidence: medium
+fix:
+  command: systemctl restart NetworkManager
+  risk: low
+  undo: systemctl stop NetworkManager
+  verify: systemctl is-active NetworkManager
