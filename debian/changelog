@@ -1,0 +1,6 @@
+logdoctor (0.1.0-1) stable; urgency=medium
+
+  * Initial release. LogDoctor: run one command. Get the cause, the proof,
+    and a safe fix for your broken Linux.
+
+ -- cyberhatc <userattest000013@gmail.com>  Sat, 12 Dec 2026 00:00:00 +0000

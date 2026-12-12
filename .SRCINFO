@@ -1,0 +1,15 @@
+pkgbase = logdoctor
+	pkgdesc = Run one command. Get the cause, the proof, and a safe fix for your broken Linux.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/cyberhatc/logdoctor
+	arch = any
+	license = MIT
+	depends = python>=3.11
+	depends = python-typer
+	depends = python-rich
+	depends = python-pyyaml
+	makedepends = python-hatchling
+	makedepends = python-build
+	makedepends = python-installer
+	pkgname = logdoctor

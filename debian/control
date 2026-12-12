@@ -1,0 +1,16 @@
+Source: logdoctor
+Section: utils
+Priority: optional
+Maintainer: cyberhatc <userattest000013@gmail.com>
+Build-Depends: debhelper (>= 12), python3-all, python3-hatchling, python3-build, python3-installer
+Standards-Version: 4.6.0
+Homepage: https://github.com/cyberhatc/logdoctor
+
+Package: logdoctor
+Architecture: all
+Depends: ${python3:Depends}, python3-typer, python3-rich, python3-pyyaml, ${misc:Depends}
+Description: Run one command. Get the cause, the proof, and a safe fix.
+ LogDoctor is a local-first Linux diagnostic tool. Run one command
+ (e.g. logdoctor wifi) to get the cause, the proof (quoted log lines),
+ and a safe fix for your broken Linux. Works without AI via community
+ YAML rules, with an optional local LLM fallback for unknown faults.
