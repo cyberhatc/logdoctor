@@ -38,6 +38,12 @@ pip install -e .
 logdoctor wifi
 ```
 
+### Name check
+
+A web server log analyzer called [LogDoctor](https://github.com/elB4RTO/LogDoctor)
+already exists (AUR package `logdoctor`). Our PyPI package name `logdoctor` is
+available, but for AUR we publish as `logdoctor-linux` to avoid the conflict.
+
 ## Architecture
 
 `collectors → redactor → rule engine → (local LLM if no match) → safety checker → terminal UI`

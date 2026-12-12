@@ -1,4 +1,4 @@
-pkgbase = logdoctor
+pkgbase = logdoctor-linux
 	pkgdesc = Run one command. Get the cause, the proof, and a safe fix for your broken Linux.
 	pkgver = 0.1.0
 	pkgrel = 1
@@ -12,4 +12,4 @@ pkgbase = logdoctor
 	makedepends = python-hatchling
 	makedepends = python-build
 	makedepends = python-installer
-	pkgname = logdoctor
+	pkgname = logdoctor-linux

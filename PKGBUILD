@@ -1,5 +1,5 @@
 # Maintainer: cyberhatc <userattest000013@gmail.com>
-pkgname=logdoctor
+pkgname=logdoctor-linux
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Run one command. Get the cause, the proof, and a safe fix for your broken Linux."
@@ -12,12 +12,12 @@ source=("https://github.com/cyberhatc/logdoctor/archive/refs/tags/v${pkgver}.tar
 sha256sums=('SKIP')
 
 build() {
-  cd "${pkgname}-${pkgver}"
+  cd "logdoctor-${pkgver}"
   python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "${pkgname}-${pkgver}"
+  cd "logdoctor-${pkgver}"
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
