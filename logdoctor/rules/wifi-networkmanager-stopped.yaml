@@ -1,0 +1,11 @@
+id: wifi-networkmanager-stopped
+symptom: wifi
+check: systemctl is-active NetworkManager
+match: "inactive"
+cause: NetworkManager is not running, so Wi-Fi cannot be managed.
+confidence: high
+fix:
+  command: systemctl start NetworkManager
+  risk: low
+  undo: systemctl stop NetworkManager
+  verify: systemctl is-active NetworkManager

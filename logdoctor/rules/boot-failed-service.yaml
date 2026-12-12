@@ -1,0 +1,11 @@
+id: boot-failed-service
+symptom: boot
+check: systemctl --failed --no-pager
+match: ".+"
+cause: One or more systemd services failed during boot.
+confidence: medium
+fix:
+  command: systemctl restart NetworkManager
+  risk: low
+  undo: systemctl stop NetworkManager
+  verify: systemctl --failed --no-pager

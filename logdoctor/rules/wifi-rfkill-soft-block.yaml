@@ -1,0 +1,11 @@
+id: wifi-rfkill-soft-block
+symptom: wifi
+check: rfkill list wifi
+match: "Soft blocked: yes"
+cause: Wi-Fi is switched off in software.
+confidence: high
+fix:
+  command: rfkill unblock wifi
+  risk: low
+  undo: rfkill block wifi
+  verify: rfkill list wifi

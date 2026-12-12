@@ -1,0 +1,22 @@
+[project]
+name = "logdoctor"
+version = "0.1.0"
+description = "Run one command. Get the cause, the proof, and a safe fix for your broken Linux."
+requires-python = ">=3.11"
+authors = [{ name = "cyberhatc" }]
+license = { text = "MIT" }
+dependencies = [
+    "typer[all]>=0.12",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+logdoctor = "logdoctor.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "logdoctor/__init__.py"
