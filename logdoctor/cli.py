@@ -16,6 +16,7 @@ from typing import Any
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 
 from .collectors import collect_all
@@ -51,15 +52,24 @@ def _run_command(command: str) -> tuple[bool, str]:
 def _show_diagnosis(match: Match) -> None:
     rule = match.rule
     console.rule(f"[bold green]Diagnosis[/bold green] — {rule.id}")
-    console.print(f"[bold]Cause:[/bold] {rule.cause}")
-    console.print(f"[bold]Confidence:[/bold] {match.confidence}")
+    console.print("[bold]Cause:[/bold] ", end="")
+    console.print(rule.cause, markup=False)
+    console.print("[bold]Confidence:[/bold] ", end="")
+    console.print(match.confidence, markup=False)
     console.print("\n[bold]Evidence:[/bold]")
     for line in match.evidence or []:
-        console.print(f"  • {line}")
+        console.print("  • ", end="", markup=False)
+        console.print(line, markup=False)
     fix = rule.fix
-    console.print(f"\n[bold]Fix:[/bold] {fix['command']}")
-    console.print(f"[bold]Risk:[/bold] {fix['risk']}   [bold]Undo:[/bold] {fix['undo']}")
-    console.print(f"[bold]Verify:[/bold] {fix['verify']}\n")
+    console.print("\n[bold]Fix:[/bold] ", end="")
+    console.print(str(fix["command"]), markup=False)
+    console.print("[bold]Risk:[/bold] ", end="")
+    console.print(fix["risk"], end="   ", markup=False)
+    console.print("[bold]Undo:[/bold] ", end="")
+    console.print(fix["undo"], markup=False)
+    console.print("[bold]Verify:[/bold] ", end="")
+    console.print(fix["verify"], markup=False)
+    console.print()
 
 
 def _apply_diagnosis(match: Match) -> None:
@@ -77,9 +87,9 @@ def _apply_diagnosis(match: Match) -> None:
     if not checker.allowed(command):
         console.print(
             Panel(
-                f"[red]SAFETY:[/red] '{command}' is not on the allowlist.\n"
-                f"Run it yourself if you trust it: {command}\n"
-                f"Undo: {fix.get('undo', 'N/A')}",
+                f"[red]SAFETY:[/red] '{escape(command)}' is not on the allowlist.\n"
+                f"Run it yourself if you trust it: {escape(command)}\n"
+                f"Undo: {escape(fix.get('undo', 'N/A'))}",
                 title="Suggestion only",
                 border_style="red",
             )
@@ -90,17 +100,20 @@ def _apply_diagnosis(match: Match) -> None:
         console.print("[yellow]Skipped.[/yellow]\n")
         return
 
-    console.print(f"[cyan]Running:[/cyan] {command}")
+    console.print("[cyan]Running:[/cyan] ", end="")
+    console.print(command, markup=False)
     ok, output = _run_command(command)
     if ok:
         console.print("[green]Fix command ran successfully.[/green]")
     else:
-        console.print(f"[red]Fix command failed:[/red] {output}")
+        console.print("[red]Fix command failed:[/red] ", end="")
+        console.print(output, markup=False)
 
     # Verify
     verify_cmd = fix.get("verify")
     if verify_cmd:
-        console.print(f"[cyan]Verifying:[/cyan] {verify_cmd}")
+        console.print("[cyan]Verifying:[/cyan] ", end="")
+        console.print(verify_cmd, markup=False)
         worked = verify(rule.fix)
         if worked:
             console.print("[bold green]VERIFIED:[/bold green] the fix worked.\n")
@@ -149,23 +162,31 @@ def _run(symptom: str) -> None:
 def _apply_diagnosis_from_llm(result: dict[str, Any]) -> None:
     """Render an LLM diagnosis and offer to apply its fix (suggestion only)."""
     console.rule("[bold blue]Model diagnosis[/bold blue]")
-    console.print(f"[bold]Cause:[/bold] {result.get('cause', 'unknown')}")
-    console.print(f"[bold]Confidence:[/bold] {result.get('confidence', 'low')}")
+    console.print("[bold]Cause:[/bold] ", end="")
+    console.print(result.get("cause", "unknown"), markup=False)
+    console.print("[bold]Confidence:[/bold] ", end="")
+    console.print(result.get("confidence", "low"), markup=False)
     console.print("\n[bold]Evidence:[/bold]")
     for line in result.get("evidence", []) or []:
-        console.print(f"  • {line}")
+        console.print("  • ", end="", markup=False)
+        console.print(line, markup=False)
     fix = result.get("fix", {})
     command = fix.get("command")
-    console.print(f"\n[bold]Fix:[/bold] {command}")
-    console.print(f"[bold]Risk:[/bold] {fix.get('risk', '?')}   [bold]Undo:[/bold] {fix.get('undo', 'N/A')}")
-    console.print(f"[bold]Verify:[/bold] {fix.get('verify', 'N/A')}\n")
+    console.print("\n[bold]Fix:[/bold] ", end="")
+    console.print(str(command) if command else "None", markup=False)
+    console.print("[bold]Risk:[/bold] ", end="")
+    console.print(fix.get("risk", "?"), end="   ", markup=False)
+    console.print("[bold]Undo:[/bold] ", end="")
+    console.print(fix.get("undo", "N/A"), markup=False)
+    console.print("[bold]Verify:[/bold] ", end="")
+    console.print(fix.get("verify", "N/A"), markup=False)
+    console.print()
 
     checker = SafetyChecker()
     if command and checker.allowed(command) and typer.confirm(f"Apply '{command}'?"):
         ok, output = _run_command(command)
-        console.print(
-            "[green]Ran successfully.[/green]" if ok else f"[red]Failed:[/red] {output}"
-        )
+        console.print("[green]Ran successfully.[/green]" if ok else "[red]Failed:[/red] ", end="")
+        console.print(output, markup=False)
         if fix.get("verify") and verify(fix):
             console.print("[bold green]VERIFIED:[/bold green] the fix worked.\n")
         else:
@@ -173,8 +194,8 @@ def _apply_diagnosis_from_llm(result: dict[str, Any]) -> None:
     else:
         console.print(
             Panel(
-                f"[red]Suggestion only.[/red] {command or '(no command)'}\n"
-                f"Undo: {fix.get('undo', 'N/A')}",
+                f"[red]Suggestion only.[/red] {escape(command or '(no command)')}\n"
+                f"Undo: {escape(fix.get('undo', 'N/A'))}",
                 title="LLM suggestion",
                 border_style="blue",
             )
