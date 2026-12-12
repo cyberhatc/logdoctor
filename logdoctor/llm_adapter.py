@@ -25,7 +25,7 @@ import urllib.request
 from typing import Any
 
 DEFAULT_BASE_URL = "http://localhost:11434"
-DEFAULT_MODEL = "llama3.2"
+DEFAULT_MODEL = "qwen2.5-coder:1.5b"
 SYSTEM_PROMPT = """You are LogDoctor, a Linux diagnostic assistant. You only explain faults and suggest fixes; you never execute commands.
 
 Given system logs and a symptom, reply with ONLY a JSON object (no markdown, no extra text) with these exact keys:
@@ -101,7 +101,10 @@ def explain_unknown(
     parsed.setdefault("cause", "unknown")
     parsed.setdefault("confidence", "low")
     parsed.setdefault("evidence", [])
-    fix = parsed.setdefault("fix", {})
+    fix = parsed.get("fix")
+    if not isinstance(fix, dict):
+        fix = {}
+        parsed["fix"] = fix
     fix.setdefault("command", None)
     fix.setdefault("risk", "low")
     fix.setdefault("undo", "N/A")
