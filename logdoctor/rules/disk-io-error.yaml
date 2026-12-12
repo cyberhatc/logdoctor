@@ -1,0 +1,11 @@
+id: disk-io-error
+symptom: disk
+check: dmesg
+match: "I/O error"
+cause: The kernel reported I/O errors on a disk — possible failing hardware.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: dmesg

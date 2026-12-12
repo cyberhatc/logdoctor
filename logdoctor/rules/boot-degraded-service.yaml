@@ -1,0 +1,11 @@
+id: boot-degraded-service
+symptom: boot
+check: systemctl --failed --no-pager
+match: "failed"
+cause: A systemd service entered a failed state during boot.
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: systemctl --failed --no-pager

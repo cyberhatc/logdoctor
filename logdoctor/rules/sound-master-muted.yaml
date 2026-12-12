@@ -1,0 +1,11 @@
+id: sound-master-muted
+symptom: sound
+check: amixer get Master
+match: '[off]'
+cause: The Master audio channel is muted.
+confidence: high
+fix:
+  command: amixer set Master unmute
+  risk: low
+  undo: amixer set Master mute
+  verify: amixer get Master

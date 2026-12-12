@@ -22,9 +22,15 @@ class Rule:
     confidence: str = "medium"
     evidence_lines: list[str] = field(default_factory=list)
 
-    def matches(self, data: dict[str, str]) -> bool:
+    def matches(self, data: object) -> bool:
         """Return True if the match pattern appears in the relevant log text."""
-        haystack = "\n".join(str(v) for v in data.values() if isinstance(v, str))
+        if hasattr(data, "__dataclass_fields__"):
+            values = [getattr(data, f) for f in data.__dataclass_fields__]  # type: ignore[attr-defined]
+        elif isinstance(data, dict):
+            values = list(data.values())
+        else:
+            values = [data]
+        haystack = "\n".join(str(v) for v in values if isinstance(v, str))
         return re.search(self.match, haystack, re.IGNORECASE) is not None
 
     def confirm(self) -> bool:
@@ -68,7 +74,7 @@ class RuleEngine:
             )
             self.rules.append(rule)
 
-    def match(self, data: dict[str, str], symptom: str) -> list[Match]:
+    def match(self, data: object, symptom: str) -> list[Match]:
         matches: list[Match] = []
         for rule in self.rules:
             if rule.symptom not in (symptom, "all"):
@@ -90,10 +96,16 @@ class RuleEngine:
         return matches
 
     @staticmethod
-    def _extract_evidence(data: dict[str, str], pattern: str) -> list[str]:
+    def _extract_evidence(data: object, pattern: str) -> list[str]:
+        if hasattr(data, "__dataclass_fields__"):
+            values = [getattr(data, f) for f in data.__dataclass_fields__]  # type: ignore[attr-defined]
+        elif isinstance(data, dict):
+            values = list(data.values())
+        else:
+            values = [data]
         lines: list[str] = []
         rx = re.compile(pattern, re.IGNORECASE)
-        for value in data.values():
+        for value in values:
             if not isinstance(value, str):
                 continue
             for line in value.splitlines():

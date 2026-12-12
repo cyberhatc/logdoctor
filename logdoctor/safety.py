@@ -3,18 +3,29 @@
 from __future__ import annotations
 
 # Commands considered safe enough to suggest (and run only after user confirmation).
+# Read-only diagnostics and reversible, low-risk fixes only.
 ALLOWLIST = {
     "rfkill unblock wifi",
     "rfkill block wifi",
     "systemctl restart NetworkManager",
     "systemctl start NetworkManager",
+    "systemctl stop NetworkManager",
     "systemctl enable NetworkManager",
+    "systemctl --failed",
+    "systemctl is-active NetworkManager",
     "nmcli device connect",
-    "modprobe",
-    "lsblk",
-    "lspci",
+    "amixer set Master unmute",
+    "amixer set Master mute",
+    "df -h",
     "dmesg",
     "journalctl",
+    "lsblk",
+    "lspci",
+    "modprobe",
+    "systemctl start pulseaudio",
+    "systemctl stop pulseaudio",
+    "systemctl restart pipewire",
+    "systemctl start pipewire",
 }
 
 

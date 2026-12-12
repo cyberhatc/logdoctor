@@ -1,0 +1,11 @@
+id: gpu-nouveau-loaded
+symptom: gpu
+check: lspci -k
+match: "Kernel driver in use: nouveau"
+cause: "NVIDIA GPU is using the open-source nouveau driver; proprietary NVIDIA driver may be needed for best performance."
+confidence: medium
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: lspci -k

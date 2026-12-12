@@ -1,0 +1,11 @@
+id: disk-full
+symptom: disk
+check: df -h
+match: "100%"
+cause: One or more filesystems are full (100% used).
+confidence: high
+fix:
+  command: null
+  risk: low
+  undo: N/A
+  verify: df -h

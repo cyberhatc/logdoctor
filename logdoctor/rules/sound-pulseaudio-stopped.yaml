@@ -1,0 +1,11 @@
+id: sound-pulseaudio-stopped
+symptom: sound
+check: systemctl --user is-active pulseaudio
+match: "inactive"
+cause: PulseAudio sound server is not running.
+confidence: high
+fix:
+  command: systemctl --user start pulseaudio
+  risk: low
+  undo: systemctl --user stop pulseaudio
+  verify: systemctl --user is-active pulseaudio
